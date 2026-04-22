@@ -1,0 +1,32 @@
+{
+  "gold": 213797,
+  "map2_unlocked": true,
+  "map3_unlocked": true,
+  "shop": {
+    "unlocked_colors": [
+      "default",
+      "purple",
+      "white",
+      "blue",
+      "green"
+    ],
+    "eq_color": "purple",
+    "unlocked_types": [
+      "default",
+      "large",
+      "glow",
+      "giant"
+    ],
+    "eq_type": "glow",
+    "unlocked_barrels": [
+      "default",
+      "bar1",
+      "bar1_pro",
+      "bar2",
+      "bar2_pro",
+      "bar3",
+      "bar3_pro"
+    ],
+    "eq_barrel": "bar1"
+  }
+}

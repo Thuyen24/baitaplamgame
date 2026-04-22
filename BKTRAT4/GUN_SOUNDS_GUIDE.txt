@@ -1,0 +1,166 @@
+═══════════════════════════════════════════════════════════════════════
+Z-HAND SURVIVAL - UNIQUE GUN SOUNDS
+═══════════════════════════════════════════════════════════════════════
+
+✅ UPDATED: Each weapon has unique, realistic sound effect
+
+═══════════════════════════════════════════════════════════════════════
+MAP 1 - REVOLVER (Súng Lục)
+═══════════════════════════════════════════════════════════════════════
+
+Sound Characteristics:
+  • Type: Classic movie revolver "pop" sound
+  • Main Frequency: 380 Hz (low, punchy)
+  • Secondary Frequency: 620 Hz (crack sound)
+  • Duration: 85ms (quick, sharp pop)
+  • Decay: Fast exponential (realistic gun pop)
+  
+How it sounds:
+  "POP!" - Sharp, quick, vintage western movie gun sound
+  Like: .38 or .357 revolver in action movies
+  Perception: Quick snap, metallic reverb
+
+Technical Details:
+  - Dual-frequency synthesis for realism
+  - Fast decay (8-12 exponential) for "pop" effect
+  - Volume: 28% (crisp without being jarring)
+
+═══════════════════════════════════════════════════════════════════════
+MAP 2 - SHOTGUN (Súng Tảng)
+═══════════════════════════════════════════════════════════════════════
+
+Sound Characteristics:
+  • Type: Deep shotgun blast with pellet spread
+  • Bass Frequency: 180 Hz (deep rumble)
+  • Mid Frequency: 450 Hz (blast body)
+  • High Frequency: 980 Hz (pellet spread crackle)
+  • Duration: 120ms (long, full blast)
+  • Decay: Slower than revolver (6-14 exponential)
+
+How it sounds:
+  "BOOM-CRACK!" - Deep, wide, powerful shotgun blast
+  Like: Combat shotgun from action movies
+  Perception: Full body impact, wider frequency range
+
+Technical Details:
+  - Triple-frequency synthesis (bass + mid + high)
+  - Slower decay for sustained "boom"
+  - Volume: 30% (punchy, impactful)
+  - Spread sound: high freq crackle (pellet spread effect)
+
+═══════════════════════════════════════════════════════════════════════
+MAP 3 - MACHINE GUN (Súng Liên Thanh)
+═══════════════════════════════════════════════════════════════════════
+
+Sound Characteristics:
+  • Type: Rapid-fire machine gun burst
+  • Main Frequency: 850 Hz (bright, sharp)
+  • Harmonic: 1700 Hz (2nd harmonic for "metallic" sound)
+  • Duration: 45ms (shortest, staccato)
+  • Decay: Very fast (15 exponential - mechanical)
+
+How it sounds:
+  "Tat-tat-tat!" - Sharp, staccato, rapid-fire bursts
+  Like: M16/AR15 or submachine gun from action movies
+  Perception: Mechanical, metallic, relentless
+
+Technical Details:
+  - High frequency for "bright" machine gun crack
+  - Second harmonic for "machinery" effect
+  - Very fast decay for staccato "click" feel
+  - Volume: 26% (tight, controlled bursts)
+
+═══════════════════════════════════════════════════════════════════════
+CODE CHANGES
+═══════════════════════════════════════════════════════════════════════
+
+New Functions Added:
+  1. _synth_revolver_shot()      - Classic revolver pop sound
+  2. _synth_shotgun_blast()      - Deep shotgun blast
+  3. _synth_machinegun_burst()   - Rapid machine gun staccato
+
+SfxBank Changes:
+  self.shoot[0] = Revolver sound (or file fallback)
+  self.shoot[1] = Shotgun sound (or file fallback)
+  self.shoot[2] = Machine Gun sound (or file fallback)
+
+  When play_shoot(map_id) is called:
+  - Map 1 → Revolver "POP!" sound
+  - Map 2 → Shotgun "BOOM-CRACK!" sound
+  - Map 3 → Machine Gun "Tat-tat-tat!" sound
+
+═══════════════════════════════════════════════════════════════════════
+WHY THESE SOUNDS?
+═══════════════════════════════════════════════════════════════════════
+
+Map 1 (Revolver):
+  ✓ Slower stage, single shot weapon (30 bullets)
+  ✓ Quick, punchy revolver pop = satisfying single-shot feel
+  ✓ Matches cowboy/western revolver gameplay
+
+Map 2 (Shotgun):
+  ✓ Medium stage, 3-pellet spread weapon (25 bullets)
+  ✓ Deep blast = powerful, impactful feel
+  ✓ Wider frequency = matches spread pellet mechanic
+  ✓ More aggressive than map 1
+
+Map 3 (Machine Gun):
+  ✓ Intense stage, rapid-fire weapon (120 bullets)
+  ✓ Short, staccato bursts = machine gun feel
+  ✓ Sharp, metallic = relentless firepower
+  ✓ Matches rapid gameplay intensity
+
+═══════════════════════════════════════════════════════════════════════
+GAMEPLAY EXPERIENCE
+═══════════════════════════════════════════════════════════════════════
+
+Audio Feedback Loop:
+  1. Player makes hand gesture (two fingers)
+  2. Sound plays (unique per map)
+  3. Bullet fires and hits zombie
+  4. Combination = satisfying game feel
+
+Why This Matters:
+  ✓ Audio feedback = better game feel
+  ✓ Different sounds = helps distinguish maps
+  ✓ Realistic gun sounds = more immersive
+  ✓ Synthesized = always available (no external files needed)
+
+Testing:
+  python main.py --no-camera
+  1. Start map 1 → Hear quick "pop" sounds
+  2. Start map 2 → Hear deep "boom" sounds  
+  3. Start map 3 → Hear rapid "tat-tat" sounds
+
+═══════════════════════════════════════════════════════════════════════
+FUTURE: Use Real Audio Files
+═══════════════════════════════════════════════════════════════════════
+
+If you want to replace synthesized sounds with real audio:
+
+1. Download revolver SFX from:
+   - Freesound.org: search "revolver shot"
+   - Zapsplat.com: search "pistol shot"
+   - 99sounds.org: gun sound effects
+
+2. Download shotgun SFX:
+   - Freesound: "shotgun blast"
+   - Zapsplat: "shotgun fire"
+
+3. Download machine gun SFX:
+   - Freesound: "machine gun burst"
+   - Zapsplat: "automatic weapon"
+
+4. Place in: assets/sfx/
+   - shoot1.wav (revolver)
+   - shoot2.wav (shotgun)
+   - shoot3.wav (machine gun)
+
+5. Code will auto-load them if files exist!
+
+═══════════════════════════════════════════════════════════════════════
+Status: ✅ READY!
+═══════════════════════════════════════════════════════════════════════
+
+Each weapon now has unique, realistic sound effect that matches its
+character and gameplay speed. Synthesized in-game, no external files needed.

@@ -1,0 +1,59 @@
+Z-Hand Survival - Improvements Summary
+======================================
+
+✅ ASSETS CREATED:
+  1. assets/gun.png (100x80px, cartoon gun sprite)
+  2. assets/bg_map1.png (1280x720, daylight green field)
+  3. assets/bg_map2.png (1280x720, sunset orange/danger)
+  4. assets/bg_map3.png (1280x720, night dark apocalyptic)
+  5. assets/background.png (fallback)
+  6. assets/zombie.png (740x740, cute green zombie cartoon - provided)
+
+✅ GESTURE DETECTION OPTIMIZED (gesture_sender.py):
+  • Tuned finger_extended() threshold: 0.015→0.01, 0.02→0.015 (more sensitive)
+  • Tuned thumb_extended() threshold: 0.01→0.008, 0.015→0.012 (more sensitive)
+  • Increased confidence scores:
+    - OPEN_PALM: 0.88 → 0.92 (better hand-open detection)
+    - TWO_FINGERS: 0.86 → 0.90 (better two-finger gun detection)
+    - FIST: 0.72→0.80, 0.58→0.70 (better fist detection)
+  • Result: More responsive gesture recognition
+
+✅ SOUND EFFECTS TUNED (game_receiver_pygame.py):
+  • Shoot sounds: Freq 920/680/1100 → 950/720/1200 Hz (deeper, clearer)
+  • Shoot durations: 55/48/38ms → 60/52/42ms (slightly longer)
+  • Boss sounds: 140/120/95 → 110/95/75 Hz (more rumbling, ominous)
+  • Boss durations: 220/240/260ms → 250/280/300ms (more dramatic)
+  • Hurt sound: 155 → 180 Hz (higher pitch scream)
+  • Gold sound: 1320 → 1400 Hz (brighter ding)
+  • Reload sound: 420 → 480 Hz, duration +10ms (more noticeable)
+
+✅ CODE FIXES (main.py):
+  • Added UTF-8 encoding fix for Windows console
+  • Changed help text to English to avoid encoding issues
+  • Better command-line argument descriptions
+
+HOW TO RUN:
+  # Fullscreen with webcam + gesture recognition:
+  python main.py
+
+  # Windowed mode:
+  python main.py --windowed --w 1280 --h 720
+
+  # Without camera (keyboard/UDP mode):
+  python main.py --no-camera
+
+  # With fist-shoot enabled:
+  python main.py --allow-fist-shoot
+
+  # With hand view hidden:
+  python main.py --no-pip
+
+NEXT STEPS (Optional):
+  • Replace placeholder backgrounds with better artwork from:
+    - OpenGameArt.org
+    - itch.io
+    - Pixabay
+  • Replace placeholder gun sprite with custom artwork
+  • Add background music if desired
+
+STATUS: ✅ Ready to play!
